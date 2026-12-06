@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/WebSocket.ChatApp/">
+    <Project Path="WebSocket.ChatWebAPI/WebSocket.ChatWebAPI.csproj" />
+  </Folder>
+  <Folder Name="/WebSocket.ChatApp/ConsoleClient/">
+    <Project Path="WebSocket.ConsoleClientA/WebSocket.ConsoleClientA.csproj" />
+    <Project Path="WebSocket.ConsoleClientB/WebSocket.ConsoleClientB.csproj" />
+  </Folder>
+</Solution>

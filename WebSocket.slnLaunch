@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "Console + API",
+    "Projects": [
+      {
+        "Path": "WebSocket.ChatWebAPI\\WebSocket.ChatWebAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WebSocket.ConsoleClientA\\WebSocket.ConsoleClientA.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WebSocket.ConsoleClientB\\WebSocket.ConsoleClientB.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
