@@ -9,6 +9,7 @@ namespace WebSocket.MVCClientA.Controllers
         public IActionResult Index()
         {
             ViewData["ClientName"] = "Client A";
+            ViewData["ClientInitial"] = "A";
             ViewData["ChatHubUrl"] = $"{configuration["ChatApiBaseUrl"]?.TrimEnd('/')}/chatHub";
             return View();
         }
