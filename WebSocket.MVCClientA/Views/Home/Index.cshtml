@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Chat";
+}
+
+<div class="chat-shell" id="chatApp" data-hub-url="@ViewData["ChatHubUrl"]" data-client-name="@ViewData["ClientName"]">
+    <header class="chat-header">
+        <div>
+            <p class="eyebrow">SignalR realtime chat</p>
+            <h1>@ViewData["ClientName"]</h1>
+        </div>
+        <span id="connectionStatus" class="status status-connecting">Connecting...</span>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite" aria-label="Chat messages">
+        <p id="emptyState" class="empty-state">No messages yet. Start the conversation.</p>
+    </section>
+
+    <form id="messageForm" class="message-form">
+        <div class="field user-field">
+            <label for="userName">Your name</label>
+            <input id="userName" name="userName" class="form-control" value="@ViewData["ClientName"]" maxlength="40" required />
+        </div>
+        <div class="field message-field">
+            <label for="messageInput">Message</label>
+            <input id="messageInput" name="message" class="form-control" maxlength="500" autocomplete="off" placeholder="Type a message..." required />
+        </div>
+        <button id="sendButton" class="btn btn-primary" type="submit" disabled>Send</button>
+    </form>
+    <p id="errorMessage" class="error-message" role="alert"></p>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+}

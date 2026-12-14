@@ -6,4 +6,8 @@
     <Project Path="WebSocket.ConsoleClientA/WebSocket.ConsoleClientA.csproj" />
     <Project Path="WebSocket.ConsoleClientB/WebSocket.ConsoleClientB.csproj" />
   </Folder>
+  <Folder Name="/WebSocket.ChatApp/MVCClient/">
+    <Project Path="WebSocket.MVCClientA/WebSocket.MVCClientA.csproj" Id="c2440865-8b63-4c29-a888-41359b14c3de" />
+    <Project Path="WebSocket.MVCClientB/WebSocket.MVCClientB.csproj" Id="0ddf01bb-39b6-4f9b-9cb3-fa60436b9525" />
+  </Folder>
 </Solution>

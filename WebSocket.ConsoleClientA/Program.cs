@@ -16,63 +16,61 @@ await using var connection = new HubConnectionBuilder()
     .WithAutomaticReconnect()
     .Build();
 
-connection.On<string, string>("ReceiveMessage", (user, message) =>
-{
-    Console.WriteLine($"\n{user}: {message}");
-    Console.Write("> ");
-});
+connection.On<string, string>("ReceiveMessage", ReceiveMessage);
 
-connection.Reconnecting += error =>
-{
-    Console.WriteLine("\nConnection lost. Reconnecting...");
-    return Task.CompletedTask;
-};
+connection.Reconnecting += ConnectionReconnecting;
 
-connection.Reconnected += connectionId =>
-{
-    Console.WriteLine("\nReconnected to the server.");
-    Console.Write("> ");
-    return Task.CompletedTask;
-};
+connection.Reconnected += ConnectionReconnected;
 
 try
 {
     await connection.StartAsync();
+
+    Console.WriteLine($"Connected to the chat server, {userName}!");
+    Console.WriteLine("Type a message and press Enter. Type /exit to leave.");
+
+    while (true)
+    {
+        Console.Write("- ");
+        string? message = Console.ReadLine();
+
+        if (message == "/exit")
+        {
+            break;
+        }
+
+        if (string.IsNullOrWhiteSpace(message))
+        {
+            continue;
+        }
+
+        await connection.InvokeAsync("SendMessage", userName, message);
+    }
+
+    await connection.StopAsync();
+    Console.WriteLine("You left the chat.");
 }
 catch (Exception exception)
 {
-    Console.WriteLine($"Could not connect to the server: {exception.Message}");
+    Console.WriteLine($"Chat operation failed: {exception.Message}");
     Console.WriteLine("Make sure the chat server is running.");
-    return;
 }
 
-Console.WriteLine($"Connected to the chat server, {userName}!");
-Console.WriteLine("Type a message and press Enter. Type /exit to leave.");
-
-while (true)
+static void ReceiveMessage(string user, string message)
 {
-    Console.Write("> ");
-    string? message = Console.ReadLine();
-
-    if (string.Equals(message, "/exit", StringComparison.OrdinalIgnoreCase))
-    {
-        break;
-    }
-
-    if (string.IsNullOrWhiteSpace(message))
-    {
-        continue;
-    }
-
-    try
-    {
-        await connection.InvokeAsync("SendMessage", userName, message);
-    }
-    catch (Exception exception)
-    {
-        Console.WriteLine($"Could not send the message: {exception.Message}");
-    }
+    Console.WriteLine($"\n{user}: {message}");
+    Console.Write("- ");
 }
 
-await connection.StopAsync();
-Console.WriteLine("You left the chat.");
+static Task ConnectionReconnecting(Exception? error)
+{
+    Console.WriteLine("\nConnection lost. Reconnecting...");
+    return Task.CompletedTask;
+}
+
+static Task ConnectionReconnected(string? connectionId)
+{
+    Console.WriteLine("\nReconnected to the server.");
+    Console.Write("- ");
+    return Task.CompletedTask;
+}
